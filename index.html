@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flagfall — Travel Map</title>
+<meta name="description" content="Plant a flag everywhere you've been. A glowing travel map that highlights visited countries against the ones still waiting.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🚩</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">⚑</span>
+        <div>
+          <h1>Flagfall</h1>
+          <p class="tagline">plant a flag everywhere you've been</p>
+        </div>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat">
+          <span class="stat-value" id="statCount">0</span>
+          <span class="stat-label">planted</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value" id="statPct">0%</span>
+          <span class="stat-label">of the map lit</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="map-panel">
+        <div class="map-wrap" id="mapWrap">
+          <svg id="map" viewBox="0 0 960 500" preserveAspectRatio="xMidYMid meet" role="img" aria-label="World map"></svg>
+          <div class="tooltip" id="tooltip" hidden></div>
+          <div class="map-hint">click a country to plant your flag</div>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <div class="panel-block">
+          <h2>Find a place</h2>
+          <div class="search-row">
+            <input id="searchInput" type="text" list="countryList" placeholder="Search a country…" autocomplete="off">
+            <datalist id="countryList"></datalist>
+            <button id="searchAdd" class="btn btn-primary" type="button">Plant</button>
+          </div>
+        </div>
+
+        <div class="panel-block">
+          <div class="panel-head">
+            <h2>Planted flags</h2>
+            <div class="row-actions">
+              <button id="replayBtn" class="btn" type="button" disabled>▶ Replay journey</button>
+              <button id="resetBtn" class="btn btn-danger" type="button" disabled>Clear</button>
+            </div>
+          </div>
+          <ol class="visited-list" id="visitedList">
+            <li class="empty" id="emptyState">No flags planted yet. Click anywhere on the map to start your journey.</li>
+          </ol>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Flagfall — a digital sibling of the wall-mounted LED travel map.</span>
+    </footer>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
